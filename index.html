@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>How Organisms Evolved Claws</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #060712;
+      --bg-alt: #0d0f1c;
+      --card: #111427;
+      --accent: #7f5af0;
+      --accent-soft: rgba(127, 90, 240, 0.16);
+      --accent-strong: rgba(127, 90, 240, 0.35);
+      --text-main: #e4e7ff;
+      --text-soft: #a2a7d5;
+      --border-subtle: rgba(255, 255, 255, 0.06);
+      --shadow-soft: 0 22px 40px rgba(0, 0, 0, 0.55);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+      --transition-fast: 0.18s ease-out;
+      --transition-med: 0.28s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        sans-serif;
+      background: radial-gradient(circle at top, #151832 0, #050612 55%, #02030a 100%);
+      color: var(--text-main);
+      line-height: 1.7;
+      letter-spacing: 0.01em;
+      -webkit-font-smoothing: antialiased;
+      padding: 32px 16px 48px;
+    }
+
+    .shell {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    header.hero {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(
+        105deg,
+        rgba(55, 93, 255, 0.14),
+        rgba(127, 90, 240, 0.16)
+      );
+      border: 1px solid rgba(178, 153, 255, 0.35);
+      color: var(--text-soft);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 99px;
+      background: radial-gradient(circle at 30% 20%, #ffffff, #7f5af0);
+      box-shadow: 0 0 0 6px rgba(127, 90, 240, 0.32);
+    }
+
+    .hero-main {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .hero-text {
+      flex: 2 1 260px;
+    }
+
+    h1 {
+      font-size: clamp(30px, 4vw, 40px);
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .hero-sub {
+      color: var(--text-soft);
+      max-width: 540px;
+      font-size: 14px;
+    }
+
+    .hero-taglist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-soft);
+      background: radial-gradient(circle at top left, #202443 0, transparent 55%);
+    }
+
+    .hero-graphic {
+      flex: 1 1 220px;
+      min-width: 200px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .claw-card {
+      position: relative;
+      min-width: 220px;
+      max-width: 260px;
+      background: radial-gradient(circle at top left, #1b1634, #090b18);
+      border-radius: 22px;
+      border: 1px solid rgba(163, 142, 255, 0.5);
+      box-shadow: var(--shadow-soft);
+      padding: 16px 16px 18px;
+      overflow: hidden;
+    }
+
+    .claw-card::before {
+      content: "";
+      position: absolute;
+      inset: -60%;
+      background:
+        radial-gradient(circle at 20% 0, rgba(255, 255, 255, 0.12), transparent 60%),
+        radial-gradient(circle at 80% 90%, rgba(127, 90, 240, 0.16), transparent 60%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .claw-card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .claw-title {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #d4ceff;
+      margin-bottom: 4px;
+    }
+
+    .claw-number {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .claw-bar {
+      position: relative;
+      height: 8px;
+      border-radius: 99px;
+      background: rgba(11, 16, 38, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .claw-bar-fill {
+      position: absolute;
+      inset: 0;
+      width: 78%;
+      background: linear-gradient(90deg, #7f5af0, #2cb1ff);
+      box-shadow: 0 0 18px rgba(127, 90, 240, 0.6);
+    }
+
+    .claw-note {
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.4fr);
+      gap: 24px;
+    }
+
+    @media (max-width: 880px) {
+      main {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      body {
+        padding-inline: 14px;
+      }
+      .claw-card {
+        margin-top: 6px;
+      }
+    }
+
+    section {
+      margin-bottom: 22px;
+    }
+
+    h2 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    p {
+      font-size: 14px;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .muted {
+      color: var(--text-soft);
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, #202545, #0c0f23);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft);
+      padding: 18px 18px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at top left, rgba(127, 90, 240, 0.14), transparent 60%);
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .pill-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: radial-gradient(circle at top left, #1b203f, #0b0e1e);
+      color: var(--text-soft);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 10px;
+    }
+
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 99px;
+      background: linear-gradient(135deg, #7f5af0, #2cb1ff);
+    }
+
+    ul {
+      list-style: none;
+      margin-top: 6px;
+    }
+
+    li {
+      font-size: 14px;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.8em;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #ffffff, #7f5af0);
+      opacity: 0.9;
+    }
+
+    .aside {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .chip {
+      padding: 4px 10px;
+      font-size: 11px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(5, 9, 30, 0.9);
+      color: var(--text-soft);
+    }
+
+    .timeline {
+      margin-top: 8px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: radial-gradient(circle at top left, #191c34, #090b19);
+      padding: 10px 12px 10px;
+      font-size: 13px;
+    }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 115px minmax(0, 1fr);
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .timeline-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-label {
+      color: #c1c5ff;
+      font-weight: 500;
+    }
+
+    .timeline-text {
+      color: var(--text-soft);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 9px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(8, 12, 32, 0.98);
+      font-size: 11px;
+      color: var(--text-soft);
+      margin-top: 6px;
+    }
+
+    .badge-icon {
+      width: 9px;
+      height: 9px;
+      border-radius: 99px;
+      background: conic-gradient(from 130deg, #2cb1ff, #7f5af0, #2cb1ff);
+    }
+
+    a {
+      color: #9fd5ff;
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(159, 213, 255, 0.6);
+      padding-bottom: 1px;
+    }
+
+    a:hover {
+      color: #cbe5ff;
+      border-bottom-style: solid;
+    }
+
+    footer {
+      margin-top: 26px;
+      font-size: 11px;
+      color: var(--text-soft);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    code {
+      font-family: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 11px;
+      color: #c9d3ff;
+      background: rgba(7, 10, 30, 0.9);
+      padding: 2px 4px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="hero">
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        <span>Evolution • Limb morphogenesis • Keratin structures</span>
+      </div>
+
+      <div class="hero-main">
+        <div class="hero-text">
+          <h1>How Organisms Evolved Claws</h1>
+          <p class="hero-sub">
+            Claws are keratin structures built on the tips of limbs that evolved in early tetrapods, improving grip, traction, digging, climbing, defense, and predation on land.<!-- [web:13][web:6] -->
+          </p>
+          <div class="hero-taglist">
+            <span class="tag">Early tetrapods</span>
+            <span class="tag">Incremental change</span>
+            <span class="tag">Functional mutations</span>
+          </div>
+        </div>
+
+        <div class="hero-graphic">
+          <div class="claw-card">
+            <div class="claw-card-inner">
+              <div class="claw-title">Claw advantage index</div>
+              <div class="claw-number">Multi‑use limb tools</div>
+              <div class="claw-bar">
+                <div class="claw-bar-fill"></div>
+              </div>
+              <p class="claw-note">
+                Even a small keratin thickening at the tip of a digit already improves friction and grip, so early claws were useful long before they looked “perfect”.<!-- [web:6][web:13] -->
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Main explanatory column -->
+      <div>
+        <section class="card">
+          <div class="card-inner">
+            <div class="pill-label">
+              <span class="pill-dot"></span>
+              <span>Big picture</span>
+            </div>
+            <h2>1. From fins to limbs to claws</h2>
+            <p>
+              Claws sit at the very end of digits, which themselves are modified bones that originally evolved when some fish fins became weight‑bearing limbs in Devonian tetrapods.<!-- [web:8] -->
+            </p>
+            <p class="muted">
+              In those early land vertebrates, terminal phalanges (the last toe bones) provided a solid base, and the skin at their tips gradually developed thickened keratin coverings that later became true claws.<!-- [web:6][web:13] -->
+            </p>
+            <ul>
+              <li>
+                The core skeleton (humerus, radius/ulna, carpals, digits) traces back to lobe‑finned fish that already had internal bone patterns similar to limbs.<!-- [web:8] -->
+              </li>
+              <li>
+                As vertebrates moved onto land, selection favored digits that could push, grip, and anchor the body instead of acting only as paddles.<!-- [web:5] -->
+              </li>
+              <li>
+                Once digits existed, further changes to the skin and nail region at their tips produced a hooked, keratinized sheath: a claw.<!-- [web:4][web:13] -->
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-inner">
+            <div class="pill-label">
+              <span class="pill-dot"></span>
+              <span>Genetics and development</span>
+            </div>
+            <h2>2. What actually mutated?</h2>
+            <p>
+              Claw evolution did not require a brand‑new gene out of nowhere; it mostly reused existing limb and skin programs, tweaking when and where they switch on.<!-- [web:18][web:20] -->
+            </p>
+            <p class="muted">
+              Regulatory mutations in limb‑development genes and skin‑keratin genes changed the shape of the terminal phalanx and the local production of hard keratin, gradually turning a flat tip into a curved sheath.<!-- [web:4][web:18][web:20] -->
+            </p>
+            <ul>
+              <li>
+                Hox genes that pattern limbs, such as HOXC13, help control keratinized structures at digit tips; disrupting HOXC13 in animals can block normal claw or nail formation.<!-- [web:18] -->
+              </li>
+              <li>
+                Other developmental genes and signaling pathways shape the bone pad at the digit tip and the surrounding epidermis so the keratinized part grows long, curved, and pointed instead of short and flat.<!-- [web:4][web:3] -->
+              </li>
+              <li>
+                Keratin and epidermal differentiation complex (EDC) proteins became specialized for forming extremely tough, cross‑linked material that can withstand digging and gripping.<!-- [web:20][web:4] -->
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-inner">
+            <div class="pill-label">
+              <span class="pill-dot"></span>
+              <span>Function from day one</span>
+            </div>
+            <h2>3. Were early claws functional?</h2>
+            <p>
+              Evolution works by tiny steps, so the first “claws” were likely just slightly thickened, roughened, or elongated keratin tips that already gave a small mechanical advantage.<!-- [web:6][web:13] -->
+            </p>
+            <p class="muted">
+              Any mutation that made the digit tip harder or grippier could help an animal push off the ground, hold onto prey, or scratch into soil, increasing survival and reproduction even if the structure didn’t yet look like a modern talon.<!-- [web:6][web:16] -->
+            </p>
+            <ul>
+              <li>
+                Extra keratin at the tip resists wear and increases friction, making slips less likely on rough terrestrial surfaces.<!-- [web:13] -->
+              </li>
+              <li>
+                A slightly curved tip can catch small irregularities in bark, soil, or prey, improving traction and handling without needing a perfect hook shape.<!-- [web:16] -->
+              </li>
+              <li>
+                Over many generations, natural selection favored individuals whose tip‑structures gripped better, gradually amplifying length, curvature, and thickness.<!-- [web:4][web:21] -->
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-inner">
+            <div class="pill-label">
+              <span class="pill-dot"></span>
+              <span>Diversification</span>
+            </div>
+            <h2>4. From one basic plan to many types</h2>
+            <p>
+              Once the basic “claw at the end of a d
